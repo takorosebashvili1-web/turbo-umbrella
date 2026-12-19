@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>StudyBuddy — ისწავლე მარტივად, მიაღწიე მეტს!</title>
+<meta name="claude:search" content="StudyBuddy არის ქართულენოვანი საგანმანათლებლო პლატფორმა მოსწავლეებისთვის. გვერდზე არის სასწავლო მასალა 8 საგანში, ტესტები, დღის კითხვა და სწავლის გეგმის დამგეგმავი. დიზაინი პასტელურია: იასამნისფერი და ცისფერი. წააგავს სასწავლო აპლიკაციებს.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ff;--card:#fff;--tx:#2b2750;--mu:#6b6890;--pr:#8b6fe0;--pr2:#b9a6f5;--sky:#dff1ff;--ok:#2fa56b;--no:#d9534f;--sh:0 8px 24px rgba(139,111,224,.15);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17152b;--card:#232042;--tx:#efeeff;--mu:#a9a6d0;--sky:#1f3350;--sh:0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#17152b;--card:#232042;--tx:#efeeff;--mu:#a9a6d0;--sky:#1f3350;--sh:0 8px 24px rgba(0,0,0,.35)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top,0px))}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Noto Sans Georgian",system-ui,sans-serif;line-height:1.6}
+header{position:sticky;top:0;z-index:20;background:var(--card);box-shadow:var(--sh);padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top,0px));margin-top:calc(-1 * env(safe-area-inset-top,0px));display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.3rem;color:var(--pr);text-decoration:none;display:flex;gap:8px;align-items:center}
+nav{display:flex;gap:6px;overflow-x:auto;flex:1}
+nav a{padding:8px 14px;border-radius:99px;text-decoration:none;color:var(--tx);white-space:nowrap;font-weight:600;font-size:.92rem}
+nav a:hover{background:var(--sky)}
+section{max-width:1080px;margin:auto;padding:48px 18px}
+h2{font-size:1.7rem;margin:0 0 6px}.sub{color:var(--mu);margin:0 0 22px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;align-items:center}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.2;margin:0 0 12px}
+.hero .art{background:linear-gradient(135deg,var(--pr2),var(--sky));border-radius:32px;aspect-ratio:1;display:grid;place-items:center;font-size:7rem;box-shadow:var(--sh)}
+.btn{background:var(--pr);color:#fff;border:0;border-radius:99px;padding:13px 28px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:var(--sh)}
+.btn.alt{background:var(--sky);color:var(--tx);box-shadow:none}
+.btn:hover{filter:brightness(1.08)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border-radius:22px;padding:20px;box-shadow:var(--sh)}
+.card .ic{font-size:2rem}.card h3{margin:6px 0}.card p{margin:0;color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:0;background:var(--card);color:var(--tx);padding:9px 16px;border-radius:99px;font:inherit;cursor:pointer;box-shadow:var(--sh)}
+.chip.on{background:var(--pr);color:#fff}
+.note h3{margin-top:0}.tag{display:inline-block;background:var(--sky);padding:2px 12px;border-radius:99px;font-size:.82rem;font-weight:700;margin-bottom:4px}
+.opt{display:block;width:100%;text-align:left;background:var(--bg);color:var(--tx);border:2px solid transparent;border-radius:16px;padding:12px 16px;margin:8px 0;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--pr2)}
+.opt.good{background:#d8f5e5;border-color:var(--ok);color:#12432b}.opt.bad{background:#fde0df;border-color:var(--no);color:#5a1816}
+.bar{height:10px;background:var(--sky);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pr);transition:width .3s}
+.fb{font-weight:700;min-height:1.6em}
+.row{display:flex;gap:8px}.row input{flex:1;min-width:0;border:2px solid var(--sky);background:var(--card);color:var(--tx);border-radius:99px;padding:12px 18px;font:inherit}
+.task{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:16px;padding:10px 14px;margin:8px 0;box-shadow:var(--sh)}
+.task span{flex:1}.task.done span{text-decoration:line-through;color:var(--mu)}
+.task button{border:0;background:none;cursor:pointer;font-size:1.1rem}
+.quote{background:linear-gradient(135deg,var(--pr2),var(--sky));border-radius:28px;text-align:center;padding:34px 20px;font-size:1.3rem;font-weight:600;color:#2b2750}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+footer{text-align:center;padding:30px 16px;color:var(--mu);background:var(--card)}
+@media(max-width:760px){.hero,.two{grid-template-columns:1fr}.hero .art{max-width:240px;font-size:5rem;margin:auto}section{padding:34px 14px}}
+
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--pr);outline-offset:2px}
+nav a.on{background:var(--pr);color:#fff}
+.card{transition:transform .2s,box-shadow .2s}.grid .card:hover{transform:translateY(-4px)}
+.btn,.chip,.opt{min-height:44px;transition:transform .15s}.btn:active,.chip:active,.opt:active{transform:scale(.97)}
+.tg{border:0;background:var(--sky);color:var(--tx);width:44px;height:44px;border-radius:50%;font-size:1.2rem;cursor:pointer}
+#up{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:0;background:var(--pr);color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:var(--sh);opacity:0;pointer-events:none;transition:opacity .2s}
+#up.s{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.task input{width:22px;height:22px;accent-color:var(--pr);cursor:pointer}
+.ai{background:var(--sky);border-radius:18px;padding:14px;margin-top:12px}.ai p{margin:6px 0;white-space:pre-wrap}.ai .me{font-weight:700}.btn+.btn{margin-left:8px}#tbody h4{margin:22px 0 4px}
+</style>
+</head>
+<body>
+<header><a class="logo" href="#top">🎓 StudyBuddy</a>
+<nav><a href="#top">მთავარი</a><a href="#masala">სასწავლო მასალა</a><a href="#testebi">ტესტები</a><a href="#kitxva">დღის კითხვა</a><a href="#gegma">სწავლის გეგმა</a></nav><button class="tg" id="tg" aria-label="ღია/მუქი რეჟიმი">🌓</button></header><button id="up" aria-label="ზემოთ დაბრუნება">↑</button>
+
+<section id="top"><div class="hero"><div>
+<h1>სწავლა მარტივი და სახალისოა!</h1>
+<p class="sub" style="font-size:1.1rem">ყველაფერი, რაც გჭირდება ცოდნის გასაუმჯობესებლად და სწავლის უკეთ დასაგეგმად.</p>
+<p><i>„ისწავლე მარტივად, მიაღწიე მეტს!“</i></p>
+<a class="btn" href="#masala">დაიწყე სწავლა</a></div>
+<div class="art">📚</div></div>
+<div class="grid" style="margin-top:34px">
+<div class="card"><div class="ic">📖</div><h3>სასწავლო მასალა</h3><p>მარტივი განმარტებები 8 საგანში.</p></div>
+<div class="card"><div class="ic">📝</div><h3>ტესტები</h3><p>შეამოწმე ცოდნა და ნახე შედეგი.</p></div>
+<div class="card"><div class="ic">💡</div><h3>დღის კითხვა</h3><p>ყოველდღე ახალი საინტერესო კითხვა.</p></div>
+<div class="card"><div class="ic">🗓️</div><h3>სწავლის გეგმა</h3><p>დაგეგმე დავალებები და მიაღწიე მიზნებს.</p></div></div></section>
+
+<section id="quote"><div class="quote" id="q"></div></section>
+
+<section id="masala"><h2>📖 სასწავლო მასალა</h2><p class="sub">აირჩიე საგანი და გაეცანი მოკლე კონსპექტს.</p>
+<div class="chips" id="mchips"></div><div class="card note" id="mbody"></div></section>
+
+<section id="testebi"><h2>📝 ტესტების სივრცე</h2><p class="sub">აირჩიე საგანი — 5 კითხვა, თითოეულს 4 პასუხი.</p>
+<div class="chips" id="tchips"></div>
+<div class="card" id="tbody"><p>აირჩიე საგანი ტესტის დასაწყებად.</p></div></section>
+
+<section id="kitxva"><div class="two">
+<div><h2>💡 დღის კითხვა</h2><p class="sub" id="dsub"></p><div class="card" id="dq"></div></div>
+<div><h2>🔥 დღის გამოწვევა</h2><p class="sub">შეასრულე დღეს და გახდი უფრო ძლიერი.</p><div class="card" id="ch"></div>
+<h2 style="margin-top:22px">📊 ჩემი პროგრესი</h2><div class="card" id="prog"></div></div></div></section>
+
+<section id="gegma"><h2>🗓️ სწავლის გეგმა</h2><p class="sub">დაამატე დავალებები და მონიშნე შესრულებულები.</p>
+<div class="row"><input id="ti" placeholder="მაგ.: ვისწავლო წილადები" maxlength="80"><button class="btn" id="ta">დამატება</button></div>
+<p id="tc" class="sub" style="margin-top:14px"></p><div id="tl"></div></section>
+
+<footer><b>StudyBuddy</b> — უფასო სასწავლო სივრცე ქართველი მოსწავლეებისთვის.<br>მონაცემები ინახება მხოლოდ შენს მოწყობილობაზე. რეგისტრაცია საჭირო არ არის.</footer>
+
+<script>
+const S=[
+{n:"მათემატიკა",e:"➗",t:"წილადების შესაკრებად საერთო მნიშვნელი უნდა მოვძებნოთ.",i:"პითაგორას თეორემა: a² + b² = c².",x:"1/2 + 1/4 = 2/4 + 1/4 = 3/4.",q:[["7 × 8 = ?",["54","56","64","48"],1],["√81 = ?",["8","9","7","81"],1],["50-ის 10% = ?",["5","10","15","25"],0],["სამკუთხედის კუთხეთა ჯამია:",["90°","180°","270°","360°"],1],["1/2 + 1/4 = ?",["2/6","3/4","1/6","2/4"],1]]},
+{n:"ქართული ენა და ლიტერატურა",e:"✍️",t:"მეტყველების ნაწილებია: არსებითი სახელი, ზედსართავი, ზმნა, ზმნისართი.",i:"„ვეფხისტყაოსანი“ შოთა რუსთაველის პოემაა (XII ს.).",x:"„ლამაზი ყვავილი“ — „ლამაზი“ ზედსართავი სახელია.",q:[["„ვეფხისტყაოსნის“ ავტორია:",["ილია ჭავჭავაძე","შოთა რუსთაველი","აკაკი წერეთელი","ვაჟა-ფშაველა"],1],["„მზე“ არის:",["ზმნა","არსებითი სახელი","ზედსართავი","კავშირი"],1],["ქართულ ანბანში ასოების რაოდენობაა:",["30","33","36","28"],1],["„ბედნიერი“ არის:",["ზმნა","ზედსართავი სახელი","რიცხვითი სახელი","კავშირი"],1],["„ამხანაგი“ სიტყვის სინონიმია:",["მტერი","მეგობარი","მეზობელი","უცხო"],1]]},
+{n:"ინგლისური ენა",e:"🔤",t:"Present Simple გამოიყენება ყოველდღიური ჩვევებისთვის.",i:"He/She/It-თან ზმნას ემატება -s.",x:"She plays tennis. — ის ტენისს თამაშობს.",q:[["„Apple“ ქართულად:",["ვაშლი","მსხალი","ატამი","ყურძენი"],0],["She ___ to school every day.",["go","goes","going","gone"],1],["„Book“ ნიშნავს:",["წიგნს","კალამს","მაგიდას","კარს"],0],["„Thank you“ ნიშნავს:",["გამარჯობა","მადლობა","ნახვამდის","ბოდიში"],1],["I ___ a student.",["is","are","am","be"],2]]},
+{n:"ბიოლოგია",e:"🧬",t:"უჯრედი ცოცხალი ორგანიზმის უმცირესი სტრუქტურული ერთეულია.",i:"ფოტოსინთეზისას მცენარე სინათლის დახმარებით გამოყოფს ჟანგბადს.",x:"ქლოროფილი ფოთლებს მწვანე ფერს აძლევს.",q:[["უჯრედის „ენერგიის სადგურია“:",["ბირთვი","მიტოქონდრია","გოლჯის აპარატი","უჯრედის კედელი"],1],["ფოტოსინთეზისას მცენარე გამოყოფს:",["ჟანგბადს","აზოტს","წყალბადს","ჰელიუმს"],0],["ადამიანის გული რამდენკამერიანია?",["2","3","4","5"],2],["ჟანგბადს სისხლში გადააქვს:",["ლეიკოციტებს","ერითროციტებს","ტრომბოციტებს","პლაზმას"],1],["ქლოროფილი მდებარეობს:",["მიტოქონდრიაში","ქლოროპლასტში","ბირთვში","რიბოსომაში"],1]]},
+{n:"ქიმია",e:"🧪",t:"ნივთიერებები ატომებისგან შედგება, ატომი კი — პროტონის, ნეიტრონისა და ელექტრონისგან.",i:"წყლის ფორმულაა H₂O.",x:"NaCl — სუფრის მარილია.",q:[["წყლის ფორმულაა:",["CO₂","H₂O","O₂","NaCl"],1],["ჟანგბადის სიმბოლოა:",["O","Zn","Au","H"],0],["NaCl არის:",["შაქარი","სუფრის მარილი","მჟავა","ჰაერი"],1],["ოქროს სიმბოლოა:",["Ag","Au","Fe","Cu"],1],["pH 7 ნიშნავს:",["მჟავა არეს","ნეიტრალურ არეს","ტუტე არეს","მარილს"],1]]},
+{n:"ფიზიკა",e:"⚡",t:"სიჩქარე უდრის გავლილ მანძილს გაყოფილს დროზე.",i:"ნიუტონის მეორე კანონი: F = m·a.",x:"60 კმ 2 საათში — სიჩქარეა 30 კმ/სთ.",q:[["ძალის ერთეულია:",["ვატი","ნიუტონი","ჯოული","პასკალი"],1],["სინათლის სიჩქარეა დაახლოებით:",["300 000 კმ/წმ","3 000 კმ/წმ","30 000 კმ/წმ","300 კმ/წმ"],0],["სიჩქარე = ?",["მანძილი ÷ დრო","დრო ÷ მანძილი","მასა × დრო","ძალა ÷ მასა"],0],["თავისუფალი ვარდნის აჩქარებაა:",["1 მ/წმ²","9,8 მ/წმ²","98 მ/წმ²","0 მ/წმ²"],1],["წნევის ერთეულია:",["პასკალი","ომი","ამპერი","ვოლტი"],0]]},
+{n:"ისტორია",e:"🏛️",t:"საქართველოს ისტორია მრავალსაუკუნოვანია: კოლხეთი, იბერია, ერთიანი სამეფო.",i:"თამარ მეფის ხანა საქართველოს ოქროს ხანად ითვლება.",x:"1918 წლის 26 მაისს გამოცხადდა საქართველოს დემოკრატიული რესპუბლიკა.",q:[["ოქროს ხანის მეფე იყო:",["თამარ მეფე","ერეკლე II","გიორგი სააკაძე","ვახტანგ VI"],0],["დავით აღმაშენებელმა გაიმარჯვა:",["დიდგორთან","კრწანისთან","მარაბდასთან","ნიკოპსიასთან"],0],["დიდგორის ბრძოლა მოხდა:",["1121 წელს","1801 წელს","1921 წელს","1991 წელს"],0],["26 მაისი საქართველოში:",["დამოუკიდებლობის დღეა","ახალი წელია","ენის დღეა","მუსიკის დღეა"],0],["უძველესი ქართული დამწერლობაა:",["ასომთავრული","ლათინური","კირილიცა","არაბული"],0]]},
+{n:"გეოგრაფია",e:"🌍",t:"საქართველო კავკასიაშია, ევროპისა და აზიის გასაყარზე.",i:"დედაქალაქი თბილისია; უმაღლესი მწვერვალი — შხარა (5193 მ).",x:"ყველაზე გრძელი მდინარე მტკვარია.",q:[["საქართველოს დედაქალაქია:",["ქუთაისი","თბილისი","ბათუმი","გორი"],1],["საქართველოს უმაღლესი მწვერვალია:",["ყაზბეგი","შხარა","ელბრუსი","თეთნულდი"],1],["შავი ზღვა საქართველოს მდებარეობს:",["დასავლეთით","აღმოსავლეთით","ჩრდილოეთით","სამხრეთით"],0],["მტკვარი ჩაედინება:",["კასპიის ზღვაში","შავ ზღვაში","ხმელთაშუა ზღვაში","ბალტიის ზღვაში"],0],["კონტინენტების რაოდენობაა:",["5","6","7","8"],2]]}];
+const Q=["„წარმატება პატარა ძალისხმევის ყოველდღიური გამეორებაა.“","„ვისაც სწავლა უყვარს, მას ყველაფერი შეუძლია.“","„დღეს ისწავლე ის, რასაც ხვალ შენი თავით იამაყებ.“","„შეცდომა სწავლის ნაწილია — არ შეგეშინდეს!“"];
+const CH=["დღეს 20 წუთი იკითხე საინტერესო წიგნი.","ისწავლე 5 ახალი ინგლისური სიტყვა.","ამოხსენი 3 მათემატიკური ამოცანა.","გაიმეორე გუშინდელი თემა.","ჩაატარე ერთი ტესტი და გააუმჯობესე შედეგი.","ახსენი მეგობარს ახალი თემა.","დაგეგმე ხვალინდელი სწავლა."];
+const $=id=>document.getElementById(id),day=Math.floor(Date.now()/864e5);
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+$("q").textContent=Q[day%Q.length];$("ch").innerHTML="<h3 style=\"margin-top:0\">დღევანდელი გამოწვევა</h3><p>"+CH[day%CH.length]+"</p>";
+function chips(id,fn,cur){$(id).innerHTML=S.map((s,i)=>`<button class="chip${i===cur?" on":""}" data-i="${i}">${s.e} ${s.n}</button>`).join("");$(id).onclick=e=>{const b=e.target.closest("button");if(b)fn(+b.dataset.i)}}
+function mat(i){chips("mchips",mat,i);const s=S[i];$("mbody").innerHTML=`<h3>${s.e} ${s.n}</h3><span class="tag">განმარტება</span><p>${s.t}</p><span class="tag">მნიშვნელოვანია</span><p>${s.i}</p><span class="tag">მაგალითი</span><p>${s.x}</p><button class="btn alt" onclick="quiz(${i});location.hash='testebi'">ამ საგნის ტესტი →</button>`}
+let st;
+function render(){const s=st,b=$("tbody");if(s.k>=5){const p=ld("pr",{});p[s.i]=Math.max(p[s.i]||0,s.sc);sv("pr",p);prog();b.innerHTML=`<h3>შედეგი: ${s.sc} / 5</h3><div class="bar"><i style="width:${s.sc*20}%"></i></div><p>${s.sc>=4?"შესანიშნავია! 🎉":s.sc>=3?"კარგია! კიდევ ცოტა და სრულყოფილი იქნები 💪":"არაუშავს, სცადე თავიდან — წარმატებას მიაღწევ! 🌱"}</p><button class="btn" onclick="quiz(${s.i})">თავიდან ცდა</button>`;if(s.miss.length){const h=document.createElement("h4");h.textContent="შეცდომების განხილვა AI-თან ერთად";b.appendChild(h);s.miss.forEach(([q,c])=>{const d=document.createElement("div"),x=document.createElement("button");x.className="opt";x.textContent="🤖 "+q[0];x.onclick=()=>{x.remove();ai(q,c,d)};d.appendChild(x);b.appendChild(d)})}return}
+const q=s.q[s.k];b.innerHTML=`<p class="sub">კითხვა ${s.k+1} / 5</p><div class="bar"><i style="width:${s.k*20}%"></i></div><h3>${q[0]}</h3>${q[1].map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}<p class="fb" id="fb"></p>`;
+b.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{const j=+o.dataset.j,ok=j===q[2];b.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.j===q[2])x.classList.add("good")});if(!ok)o.classList.add("bad");else s.sc++;$("fb").textContent=ok?"✅ სწორია!":"❌ არასწორია. სწორი პასუხი მონიშნულია.";$("fb").style.color=ok?"var(--ok)":"var(--no)";if(!ok){s.miss.push([q,o.textContent]);const a=document.createElement("button");a.className="btn alt";a.textContent="🤖 ახსენი შეცდომა";a.onclick=()=>{a.remove();ai(q,o.textContent,b)};b.appendChild(a)}const n=document.createElement("button");n.className="btn";n.textContent=s.k<4?"შემდეგი კითხვა":"შედეგის ნახვა";n.onclick=()=>{s.k++;render()};b.appendChild(n)})}
+function ai(q,ch,host){const box=document.createElement("div");box.className="ai";host.appendChild(box);
+const m=[{role:"user",content:"შენ ხარ მეგობრული მასწავლებელი ქართველი მოსწავლისთვის. უპასუხე მხოლოდ ქართულად, მარტივად და მოკლედ (მაქსიმუმ 4 წინადადება).\nკითხვა: "+q[0]+"\nვარიანტები: "+q[1].join(" | ")+"\nმოსწავლემ აირჩია: "+ch+"\nსწორი პასუხია: "+q[1][q[2]]+"\nახსენი, რატომ არის სწორი პასუხი სწორი და რატომ არის მოსწავლის არჩევანი შეცდომა."}];
+const out=document.createElement("div"),row=document.createElement("div"),inp=document.createElement("input"),go=document.createElement("button");row.className="row";inp.placeholder="დამატებითი კითხვა...";go.className="btn";go.textContent="გაგზავნა";row.append(inp,go);box.append(out,row);let sm,kr;
+const key=()=>{try{return localStorage.getItem("sbk")}catch(e){return null}};
+const fb=()=>{const t=S[st.i];return"✅ სწორი პასუხია: "+q[1][q[2]]+"\n❌ შენ აირჩიე: "+ch+"\n📖 გაიმეორე ("+t.n+"): "+t.t+" "+t.i+"\n💡 მაგალითი: "+t.x};
+const keyRow=()=>{if(kr)return;kr=document.createElement("div");kr.className="row";const ki=document.createElement("input"),kb=document.createElement("button");ki.type="password";ki.placeholder="🔑 API გასაღები AI-ს ჩასართავად (არასავალდებულო)";kb.className="btn alt";kb.textContent="შენახვა";kb.onclick=()=>{const v=ki.value.trim();if(!v)return;try{localStorage.setItem("sbk",v)}catch(e){}kr.remove();kr=null;run()};kr.append(ki,kb);box.appendChild(kr)};
+const run=async()=>{const p=document.createElement("p");p.textContent="⏳ ვფიქრობ...";out.appendChild(p);go.disabled=true;
+try{if(sm===undefined)sm=window.claude?await window.claude.use("sample"):null;const k=key();let t;
+if(sm){const r=await sm(m,{cache:false,onText:e=>{p.textContent=e.text}});t=r.text}
+else if(k){const x=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:"claude-sonnet-5-5",max_tokens:600,messages:m})});if(!x.ok)throw new Error("key");const j=await x.json();t=j.content.map(c=>c.text||"").join("")}
+if(t!==undefined){p.textContent=t;m.push({role:"assistant",content:t});row.hidden=false}else{p.textContent=fb();row.hidden=true;keyRow()}}
+catch(e){if(e.message==="key"){p.textContent="API გასაღები არასწორია ან ბალანსი არ გაქვს. "+"\n"+fb();try{localStorage.removeItem("sbk")}catch(_){}keyRow()}else p.textContent="ახსნა ვერ მივიღეთ.\n"+fb()}
+go.disabled=false};
+go.onclick=()=>{const v=inp.value.trim();if(!v)return;const u=document.createElement("p");u.className="me";u.textContent="🧑 "+v;out.appendChild(u);m.push({role:"user",content:v});inp.value="";run()};
+inp.onkeydown=e=>{if(e.key==="Enter")go.click()};run()}
+function quiz(i){chips("tchips",quiz,i);st={i,k:0,sc:0,miss:[],q:sh(S[i].q).map(q=>{const c=q[1][q[2]],o=sh(q[1]);return[q[0],o,o.indexOf(c)]})};render()}
+function daily(){const all=[];S.forEach(s=>s.q.forEach(q=>all.push([s.n,q])));const [n,q0]=all[day%all.length],c=q0[1][q0[2]],o=sh(q0[1]);$("dsub").textContent="საგანი: "+n;
+$("dq").innerHTML=`<h3 style="margin-top:0">${q0[0]}</h3>`+o.map(x=>`<button class="opt">${x}</button>`).join("")+`<p class="fb" id="df"></p>`;
+$("dq").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{$("dq").querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.textContent===c)x.classList.add("good")});if(b.textContent!==c)b.classList.add("bad");$("df").textContent=b.textContent===c?"✅ სწორია!":"სწორი პასუხია: "+c})}
+function prog(){const p=ld("pr",{}),k=Object.keys(p);$("prog").innerHTML=k.length?k.map(i=>`<div style="margin:8px 0"><b>${S[i].e} ${S[i].n}</b> — საუკეთესო: ${p[i]} / 5<div class="bar"><i style="width:${p[i]*20}%"></i></div></div>`).join(""):"ჯერ ტესტი არ გაგივლია. დაიწყე ახლავე!"}
+let T=ld("tk",[]);
+function tasks(){sv("tk",T);const d=T.filter(t=>t.d).length;$("tc").textContent=T.length?`შესრულებულია ${d} / ${T.length}`:"დავალებები ჯერ არ გაქვს. დაამატე პირველი!";
+$("tl").innerHTML=T.map((t,i)=>`<div class="task${t.d?" done":""}"><input type="checkbox" data-c="${i}" ${t.d?"checked":""} aria-label="შესრულებულია"><span></span><button data-x="${i}" aria-label="წაშლა">🗑️</button></div>`).join("");$("tl").querySelectorAll("span").forEach((s,i)=>s.textContent=T[i].t)}
+$("tl").onclick=e=>{const c=e.target.dataset.c,x=e.target.dataset.x;if(c!==undefined)T[c].d=!T[c].d;else if(x!==undefined)T.splice(x,1);else return;tasks()};
+function add(){const v=$("ti").value.trim();if(!v)return;T.push({t:v,d:false});$("ti").value="";tasks()}
+$("ta").onclick=add;$("ti").onkeydown=e=>{if(e.key==="Enter")add()};
+mat(0);chips("tchips",quiz,-1);daily();prog();tasks();
+
+const nv=[...document.querySelectorAll("nav a")],io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)nv.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+["top","masala","testebi","kitxva","gegma"].forEach(i=>io.observe($(i)));
+$("tg").onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue("--bg").trim()==="#17152b";r.dataset.theme=d?"light":"dark"};
+$("up").onclick=()=>scrollTo({top:0});addEventListener("scroll",()=>$("up").classList.toggle("s",scrollY>600),{passive:true});
+</script>
+</body>
+</html>
